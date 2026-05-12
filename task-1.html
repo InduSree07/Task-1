@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Password Strength Analyzer</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0px 0px 10px rgba(0,0,0,0.2);
+      width: 350px;
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+
+    .strength {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .weak {
+      color: red;
+    }
+
+    .medium {
+      color: orange;
+    }
+
+    .strong {
+      color: green;
+    }
+
+    .tips {
+      margin-top: 15px;
+      text-align: left;
+      font-size: 14px;
+      color: #555;
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h2>Password Strength Analyzer</h2>
+
+    <input 
+      type="password" 
+      id="password" 
+      placeholder="Enter your password"
+      onkeyup="checkStrength()"
+    />
+
+    <div id="result" class="strength"></div>
+
+    <div class="tips">
+      <p><strong>Strong password should contain:</strong></p>
+      <ul>
+        <li>At least 8 characters</li>
+        <li>Uppercase letter</li>
+        <li>Lowercase letter</li>
+        <li>Number</li>
+        <li>Special character</li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    function checkStrength() {
+      const password = document.getElementById("password").value;
+      const result = document.getElementById("result");
+
+      let score = 0;
+
+      // Length check
+      if (password.length >= 8) {
+        score++;
+      }
+
+      // Uppercase check
+      if (/[A-Z]/.test(password)) {
+        score++;
+      }
+
+      // Lowercase check
+      if (/[a-z]/.test(password)) {
+        score++;
+      }
+
+      // Number check
+      if (/[0-9]/.test(password)) {
+        score++;
+      }
+
+      // Special character check
+      if (/[^A-Za-z0-9]/.test(password)) {
+        score++;
+      }
+
+      // Strength result
+      if (password.length === 0) {
+        result.innerHTML = "";
+      }
+      else if (score <= 2) {
+        result.innerHTML = "Weak Password";
+        result.className = "strength weak";
+      }
+      else if (score <= 4) {
+        result.innerHTML = "Medium Password";
+        result.className = "strength medium";
+      }
+      else {
+        result.innerHTML = "Strong Password";
+        result.className = "strength strong";
+      }
+    }
+  </script>
+
+</body>
+</html>
